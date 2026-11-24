@@ -9,6 +9,7 @@ config/themes/*
 !config/themes/BlueSky/
 
 # Packages (each has its own git repo)
+/accounts/
 /articles/
 /blogs/
 /bnspell/
