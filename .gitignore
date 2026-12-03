@@ -15,6 +15,7 @@ config/themes/*
 /bnspell/
 /boards/
 /calendar/
+/diary/
 /ckeditor/
 /contact/
 /contactindi/
