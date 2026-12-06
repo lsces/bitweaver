@@ -253,6 +253,29 @@ both.
 
 ---
 
+## Generated API documentation: a dead end
+
+The original bitweaver published API documentation built with phpDocumentor 1, which listed each
+package's files by `@package` / `@subpackage` (modules, functions, plugins...), with each file's
+includes and source. That tool cannot parse current PHP, and phpDocumentor 3 was tried in
+December 2026 as its replacement. It does not fit this code base:
+
+- phpDocumentor 3 is built around classes and namespaces. Its package pages list only elements
+  (classes, functions, constants), so a folder of plain scripts such as `modules/`, the `data.*` and
+  other Liberty plugins, or the entry scripts comes out as an empty page, and `@subpackage` is
+  deprecated.
+- A file docblock that has a `use` statement above it is no longer treated as the file's description.
+  That is valid PHP (and what an editor's organise-imports does), so the code is not wrong; the tool is.
+- Restoring the old file-by-file view needs post-processing of the generated HTML, which is a hack
+  on a hack.
+
+So there are **no generated API docs**, and none are planned. Modules are handled by Smarty and the
+module system itself. To find your way around the code, use the source and each package's
+`CLAUDE.md` / `DEVELOPER.md`. Docblocks are still worth writing, with the one-line description first
+and the `@package` tags after it, but the layout is for people reading the source, not for a tool.
+
+---
+
 ## Getting started
 
 Bitweaver is meant to be taken in pieces: a small **base**, plus whichever packages a site wants. Each
