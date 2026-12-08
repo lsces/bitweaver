@@ -271,7 +271,7 @@ December 2026 as its replacement. It does not fit this code base:
 
 So there are **no generated API docs**, and none are planned. Modules are handled by Smarty and the
 module system itself. To find your way around the code, use the source and each package's
-`CLAUDE.md` / `DEVELOPER.md`. Docblocks are still worth writing, with the one-line description first
+`DEVELOPER.md`. Docblocks are still worth writing, with the one-line description first
 and the `@package` tags after it, but the layout is for people reading the source, not for a tool.
 
 ---
