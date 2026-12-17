@@ -20,6 +20,7 @@ config/themes/*
 /contact/
 /contactindi/
 /contactwiki/
+/domainstats/
 /feed/
 /fisheye/
 /fisheyemedia/
