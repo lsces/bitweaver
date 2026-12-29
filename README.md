@@ -30,7 +30,7 @@ packages share one codebase.
 | Layer | Technology |
 |---|---|
 | Language | PHP 8.5 |
-| Database | [ADOdb](https://github.com/lsces/ADOdb) (`v5.22.11-lsc` branch); developed and run on Firebird 5 |
+| Database | [ADOdb](https://github.com/lsces/ADOdb) (the `-lsc` tag); developed and run on Firebird 5 |
 | Templates | Smarty 5 |
 | CSS/JS | Bootstrap 3, jQuery — no npm, no Node.js |
 | Web server | nginx + php-fpm |
@@ -311,12 +311,11 @@ cd bitweaver
 ```
 
 `./get-packages.sh --list` shows the groups; `--all` fetches every released package; `--ref V5.1.1`
-fetches exactly that release (every package and the patched ADOdb and Smarty at one tag); `--full`
+fetches exactly that release (every package at one tag; ADOdb and Smarty are pinned by their own library tag, whatever the release); `--full`
 keeps the whole history; `--update` brings what you already have up to date. Naming a package also
 fetches the packages it declares it needs (`food` pulls in `contact`; either media package pulls in
 the other and `contact`). `config/` and `storage/` are part of this wrapper and need no fetching. The
-external libraries land in `externals/`: [ADOdb](https://github.com/lsces/ADOdb) (the `v5.22.11-lsc`
-branch), [Smarty](https://github.com/lsces/smarty) and [HTMLPurifier](https://github.com/ezyang/htmlpurifier).
+external libraries land in `externals/`: [ADOdb](https://github.com/lsces/ADOdb) (tag `v5.22.12-lsc`), [Smarty](https://github.com/lsces/smarty) (tag `v5.9.1-lsc`) and [HTMLPurifier](https://github.com/ezyang/htmlpurifier).
 
 A site then symlinks the packages it needs from this checkout into its web root, and the browser
 installer in `install/` creates the database and the tables for the packages you chose.

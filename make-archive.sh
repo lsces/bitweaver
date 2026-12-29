@@ -91,7 +91,8 @@ for T in $TARGETS; do
     for f in index.php README.md LICENSE packages.txt get-packages.sh config/index.php storage/README; do [ -e "$f" ] || problem "missing $f"; done
     for n in $BASE; do [ -d "$n" ] || problem "package $n was not fetched"; at_tag "$n" "$TAG"; done
     for g in features extensions media experimental; do for n in $(members $g); do [ -d "$n" ] && problem "$g package $n is in the base"; done; done
-    for e in adodb smarty; do [ -d "externals/$e" ] || problem "externals/$e was not fetched"; at_tag "externals/$e" "$TAG"; done
+    # ADOdb and Smarty are pinned by their own library tag in get-packages.sh, not by the release tag
+    for e in adodb smarty; do [ -d "externals/$e" ] || problem "externals/$e was not fetched"; at_tag "externals/$e" "$(sed -n "s/^$(echo $e | tr a-z A-Z)_REF=//p" get-packages.sh)"; done
     [ -d externals/htmlpurifier ] || problem "externals/htmlpurifier was not fetched"; at_tag externals/htmlpurifier v4.19.0
     [ -f externals/adodb/adodb.inc.php ] || problem "externals/adodb/adodb.inc.php missing"
     [ -f externals/smarty/src/Smarty.php ] || problem "externals/smarty/src/Smarty.php missing"

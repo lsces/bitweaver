@@ -118,14 +118,15 @@ for n in "${CHOSEN_ORDER[@]}"; do
 done
 
 echo "External libraries (externals/):"
-# ADOdb and Smarty are patched forks tagged with each release, like the packages; HTMLPurifier is upstream's, pinned by its own tag.
+# ADOdb and Smarty are patched forks, pinned by their own library version (the -lsc tag: upstream's version plus our patches), whatever
+# bitweaver release is fetched; the tag moves only when the library does. HTMLPurifier is upstream's, pinned by its own tag.
+ADODB_REF=v5.22.12-lsc
+SMARTY_REF=v5.9.1-lsc
+fetch externals/adodb        https://github.com/lsces/ADOdb.git          "$ADODB_REF"
+fetch externals/smarty       https://github.com/lsces/smarty.git         "$SMARTY_REF"
 if [ "$REF" = master ]; then
-  fetch externals/adodb        https://github.com/lsces/ADOdb.git          v5.22.11-lsc
-  fetch externals/smarty       https://github.com/lsces/smarty.git         master
   fetch externals/htmlpurifier https://github.com/ezyang/htmlpurifier.git  master
 else
-  fetch externals/adodb        https://github.com/lsces/ADOdb.git          "$REF"
-  fetch externals/smarty       https://github.com/lsces/smarty.git         "$REF"
   fetch externals/htmlpurifier https://github.com/ezyang/htmlpurifier.git  v4.19.0
 fi
 
